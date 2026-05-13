@@ -1,31 +1,38 @@
+import { NavLink } from "react-router-dom";
 import Styles from "./Sidebar.module.css"
 
 function Sidebar(){
     const links = [
         {
             icon: "fa-chart-simple",
-            tittle: "Status"
+            tittle: "Status",
+            path: "/"
         },
         {
-            icon: "fa-people-group",
-            tittle: "Users Mangement"
+            icon: " fa-people-roof",
+            tittle: "Users Mangement",
+            path: "/users"
         },
         {
-            icon: "fa-building",
-            tittle: "Projects Mangement"
+            icon: " fa-cubes-stacked",
+            tittle: "Projects Mangement",
+            path: "/projects"
         },
 
         {
-            icon: "fa-building",
-            tittle: "Developers Mangement"
+            icon: "fa-laptop-code",
+            tittle: "Developers Mangement",
+            path: "/developers"
         },
         {
             icon: "fa-globe",
-            tittle: "Website CMS"
+            tittle: "Website CMS",
+            path: "/website"
         },
         {
             icon: "fa-message",
-            tittle: "Live Chat "
+            tittle: "Live Chat ",
+            path: "/live-chat"  
         },
     ];
     return (
@@ -33,10 +40,12 @@ function Sidebar(){
             <div className="px-3 mb-2 fs-4 fw-semibold">Dashboard</div>
             <nav>
                {links.map((item,idx)=>(
-                 <div className={`${Styles.navIcon} align-items-center gap-2 d-flex p-3`} key={idx}>
+                <NavLink
+                 to={item.path}
+                 className={`${Styles.navIcon} align-items-center gap-2 d-flex p-3`} key={idx}>
                     <i className={`fa-solid ${item.icon} fs-3 `}></i>
                     <span className={Styles.tittle}>{item.tittle}</span>
-                </div>
+                </NavLink>
                ))}
             </nav>
 

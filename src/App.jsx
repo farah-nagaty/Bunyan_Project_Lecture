@@ -1,5 +1,6 @@
 import './App.css'
-import Dashboard from "./Pages/Dashboard"
+import Dashboard from "./Pages/DashboardPages/Dashboard";
+
 function App() {
   
   return (
